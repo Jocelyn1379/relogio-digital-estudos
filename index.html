@@ -1,0 +1,129 @@
+<!-- Declara que o documento utiliza o padrão HTML5. -->
+<!DOCTYPE html>
+<!-- Define o idioma principal da página como português do Brasil. -->
+<html lang="pt-BR">
+
+<!-- Cabeçalho técnico da página (metadados, título e importações). -->
+<head>
+    <!-- Garante suporte correto a acentos e caracteres especiais (UTF-8). -->
+    <meta charset="UTF-8">
+    <!-- Permite que a página se adapte bem a celulares, tablets e desktops. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Descrição curta usada por mecanismos de busca e compartilhamento. -->
+    <meta name="description" content="Relógio digital interativo com período do dia, data, mensagens contextuais, estação, calendário e detalhes sob demanda.">
+    <!-- Importa a folha de estilos externa do projeto. -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Define o ícone exibido na aba do navegador (favicon). -->
+    <link rel="icon" type="image/png" href="favicon-relogio.png">
+    <!-- Define o título exibido na aba do navegador. -->
+    <title>Relógio Digital</title>
+</head>
+
+<!-- Corpo visível da aplicação. -->
+<body>
+    <!-- Container principal que centraliza e envolve todo o relógio. -->
+    <main class="relogio-container">
+        <!-- Barra superior com título, período do dia e indicador de status. -->
+        <header class="cabecalho">
+            <!-- Título principal do projeto. -->
+            <span class="titulo">RELÓGIO DIGITAL</span>
+            <!-- Agrupa o período atual do dia e o indicador de sistema online. -->
+            <div class="meta-cabecalho">
+                <!-- Exibe MADRUGADA, MANHÃ, TARDE ou NOITE conforme a hora. -->
+                <span id="periodo-dia" class="periodo-dia">CARREGANDO</span>
+                <!-- Indicador visual de sistema ativo. -->
+                <span class="status">SISTEMA ONLINE</span>
+            </div>
+        </header>
+
+        <!-- Bloco principal com os cartões de horas, minutos e segundos. -->
+        <section class="relogio" id="area-relogio" aria-label="Horário atual">
+            <!-- Cartão de horas. -->
+            <div class="unidade">
+                <!-- Valor dinâmico atualizado via JavaScript. -->
+                <span id="horas">00</span>
+                <!-- Rótulo da unidade. -->
+                <span class="tempo">HORAS</span>
+            </div>
+
+            <!-- Cartão de minutos. -->
+            <div class="unidade">
+                <!-- Valor dinâmico atualizado via JavaScript. -->
+                <span id="minutos">00</span>
+                <!-- Rótulo da unidade. -->
+                <span class="tempo">MINUTOS</span>
+            </div>
+
+            <!-- Cartão de segundos. -->
+            <div class="unidade">
+                <!-- Valor dinâmico atualizado via JavaScript. -->
+                <span id="segundos">00</span>
+                <!-- Rótulo da unidade. -->
+                <span class="tempo">SEGUNDOS</span>
+            </div>
+        </section>
+
+        <!-- Rodapé interno com data, mensagem do dia e painel expansível sob clique. -->
+        <footer class="data-container">
+            <!-- Rótulo da data. -->
+            <span class="data-label">DATA ATUAL</span>
+            <!-- Texto da data completa atualizado em tempo real. -->
+            <span id="data">Carregando data...</span>
+            <!-- Mensagem contextual do dia. -->
+            <p id="mensagem-apoio" class="mensagem-apoio"></p>
+
+            <!-- Botão discreto para abrir ou fechar o painel de detalhes, estação e calendário. -->
+            <button type="button" id="btn-detalhes" class="btn-detalhes" aria-expanded="false" aria-controls="painel-extras">
+                Mostrar detalhes, estação e calendário
+            </button>
+
+            <!-- Painel oculto por padrão; só aparece quando o usuário clica no botão. -->
+            <div id="painel-extras" class="painel-extras" hidden>
+                <!-- Estação do ano e característica geral no contexto da Paraíba (PB). -->
+                <span id="estacao-ano" class="estacao-ano">Estação: calculando...</span>
+
+                <!-- Referência apenas ao estado (sem exibir nome de cidade). -->
+                <span id="local-estado" class="local-estado">Região: Nordeste · Paraíba (PB)</span>
+
+                <!-- Contagem regressiva de dias até o fim do ano e percentual inteiro do ano. -->
+                <span id="dias-restantes" class="meta-ano">Calculando...</span>
+
+                <!-- Barra fina indicando o percentual inteiro do ano. -->
+                <div class="progresso-ano" aria-hidden="true">
+                    <div id="barra-progresso" class="barra-progresso"></div>
+                </div>
+
+                <!-- Bloco do mini calendário mensal gerado dinamicamente via JavaScript. -->
+                <div class="calendario-box" aria-label="Calendário do mês atual">
+                    <!-- Cabeçalho com o nome do mês e ano. -->
+                    <div id="calendario-titulo" class="calendario-titulo">Mês</div>
+                    <!-- Cabeçalho dos dias da semana (Dom a Sáb). -->
+                    <div class="calendario-semana" aria-hidden="true">
+                        <span>D</span>
+                        <span>S</span>
+                        <span>T</span>
+                        <span>Q</span>
+                        <span>Q</span>
+                        <span>S</span>
+                        <span>S</span>
+                    </div>
+                    <!-- Grade preenchida automaticamente com os dias do mês. -->
+                    <div id="calendario-grade" class="calendario-grade"></div>
+                </div>
+
+                <!-- Botão para alternar entre formato 24h e 12h (AM/PM). -->
+                <button type="button" id="btn-formato" class="btn-formato">
+                    Alternar para formato 12h (AM/PM)
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Assinatura discreta de autoria fixada na base da tela. -->
+    <p class="assinatura" aria-hidden="true">feito por jocelyn souza</p>
+
+    <!-- Importa o script JavaScript responsável pela lógica do relógio. -->
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

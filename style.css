@@ -1,0 +1,433 @@
+/* Importa a fonte Open Sans diretamente do Google Fonts. */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap');
+
+/* Reset global: remove margens/paddings padrão e padroniza o cálculo de dimensões. */
+*,
+*::before,
+*::after {
+    margin: 0; /* Zera margens externas. */
+    padding: 0; /* Zera preenchimentos internos. */
+    box-sizing: border-box; /* Inclui bordas e paddings na largura/altura total. */
+}
+
+/* Estilização geral da tela de fundo e centralização do relógio. */
+body {
+    min-height: 100dvh; /* Usa altura dinâmica da viewport (melhor em celulares com barra do navegador). */
+    display: flex; /* Centraliza o container principal. */
+    align-items: center; /* Centraliza verticalmente. */
+    justify-content: center; /* Centraliza horizontalmente. */
+    padding: 24px 20px 52px; /* Respiro nas bordas e espaço inferior para a assinatura. */
+    font-family: 'Open Sans', sans-serif; /* Define a tipografia padrão. */
+    color: #fff; /* Cor padrão dos textos. */
+    /* Camadas de iluminação suave sobre o fundo escuro. */
+    background:
+        radial-gradient(circle at 50% 45%, rgba(0, 174, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 10% 10%, rgba(30, 75, 150, 0.18), transparent 35%),
+        linear-gradient(135deg, #050914, #101a32, #050914);
+}
+
+/* Cartão principal do relógio (PC, notebook e desktop). */
+.relogio-container {
+    width: min(100%, 680px); /* Confortável em PC/desktop sem ultrapassar a tela. */
+    padding: clamp(20px, 4vw, 32px); /* Espaçamento interno que se adapta à tela. */
+    background: rgba(5, 10, 25, 0.85); /* Fundo escuro translúcido. */
+    border: 1px solid rgba(0, 195, 255, 0.25); /* Borda fina azulada. */
+    border-radius: 18px; /* Cantos arredondados. */
+    /* Profundidade e leve brilho azul ao redor do cartão. */
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(0, 195, 255, 0.08);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Suaviza transições. */
+}
+
+/* Realce sutil ao passar o mouse em PCs/notebooks (dispositivos com hover). */
+@media (hover: hover) {
+    .relogio-container:hover {
+        border-color: rgba(0, 195, 255, 0.55); /* Intensifica a borda. */
+        box-shadow:
+            0 20px 55px rgba(0, 0, 0, 0.6),
+            0 0 30px rgba(0, 195, 255, 0.15); /* Aumenta o brilho. */
+    }
+}
+
+/* Cabeçalho superior com título, período do dia e status online. */
+.cabecalho {
+    display: flex; /* Alinha título à esquerda e indicadores à direita. */
+    align-items: center; /* Centraliza verticalmente. */
+    justify-content: space-between; /* Separa extremidades. */
+    flex-wrap: wrap; /* Permite quebra limpa em telas menores. */
+    gap: 12px; /* Espaçamento entre itens. */
+    margin-bottom: 28px; /* Distância até os cartões de tempo. */
+    padding-bottom: 18px; /* Espaço interno antes da linha divisória. */
+    border-bottom: 1px solid rgba(0, 195, 255, 0.2); /* Linha divisória inferior. */
+}
+
+/* Título principal "RELÓGIO DIGITAL". */
+.titulo {
+    font-size: clamp(12px, 2.2vw, 15px); /* Escala entre celular e desktop. */
+    font-weight: 800; /* Peso forte. */
+    letter-spacing: clamp(2px, 0.6vw, 4px); /* Espaçamento proporcional entre letras. */
+    color: #e8faff; /* Branco azulado. */
+}
+
+/* Agrupador do período do dia e do status. */
+.meta-cabecalho {
+    display: flex; /* Mantém período e status lado a lado. */
+    align-items: center; /* Centraliza verticalmente. */
+    gap: 10px; /* Espaço entre etiqueta e status. */
+    flex-wrap: wrap; /* Evita estouro em telas estreitas. */
+}
+
+/* Badge discreta com o período do dia (MADRUGADA, MANHÃ, TARDE, NOITE). */
+.periodo-dia {
+    padding: 3px 8px; /* Espaçamento interno compacto. */
+    border-radius: 999px; /* Formato pílula. */
+    font-size: 9px; /* Tamanho pequeno. */
+    font-weight: 700; /* Negrito. */
+    letter-spacing: 1.5px; /* Espaçamento entre letras. */
+    color: #9beeff; /* Azul claro suave. */
+    background: rgba(0, 195, 255, 0.1); /* Fundo sutil. */
+    border: 1px solid rgba(0, 195, 255, 0.22); /* Borda discreta. */
+}
+
+/* Texto de status "SISTEMA ONLINE". */
+.status {
+    display: flex; /* Alinha ponto verde e texto. */
+    align-items: center; /* Centraliza verticalmente. */
+    gap: 8px; /* Espaço entre ponto e texto. */
+    font-size: 9px; /* Tamanho pequeno. */
+    letter-spacing: 2px; /* Espaçamento entre letras. */
+    color: #00d9ff; /* Ciano de destaque. */
+}
+
+/* Ponto verde pulsante indicando funcionamento em tempo real. */
+.status::before {
+    content: ""; /* Cria o pseudo-elemento. */
+    width: 7px; /* Largura do ponto. */
+    height: 7px; /* Altura do ponto. */
+    border-radius: 50%; /* Formato circular. */
+    background: #00e69a; /* Verde neon suave. */
+    box-shadow: 0 0 10px #00e69a; /* Brilho ao redor do ponto. */
+    animation: pulsar 2s infinite ease-in-out; /* Animação contínua de pulso. */
+}
+
+/* Animação suave de pulsação do indicador de status. */
+@keyframes pulsar {
+    0%, 100% {
+        opacity: 1; /* Brilho máximo. */
+        box-shadow: 0 0 10px #00e69a;
+    }
+
+    50% {
+        opacity: 0.45; /* Brilho reduzido no meio do ciclo. */
+        box-shadow: 0 0 3px #00e69a;
+    }
+}
+
+/* Grade de 3 colunas para horas, minutos e segundos. */
+.relogio {
+    display: grid; /* Layout em grade. */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 colunas iguais sem estourar. */
+    gap: clamp(9px, 2vw, 16px); /* Espaçamento fluido entre os cartões. */
+}
+
+/* Cartão individual de cada unidade de tempo. */
+.unidade {
+    min-width: 0; /* Evita quebra do grid por conteúdo. */
+    min-height: clamp(110px, 18vw, 150px); /* Altura adaptável a celular, PC e desktop. */
+    display: flex; /* Organiza número e rótulo em coluna. */
+    flex-direction: column; /* Empilha verticalmente. */
+    align-items: center; /* Centraliza horizontalmente. */
+    justify-content: center; /* Centraliza verticalmente. */
+    gap: 10px; /* Espaço entre número e rótulo. */
+    padding: 12px 6px; /* Respiro interno em telas estreitas. */
+    background: linear-gradient(145deg, #101e35, #070d1b); /* Degradê escuro. */
+    border: 1px solid rgba(0, 195, 255, 0.22); /* Borda fina. */
+    border-radius: 12px; /* Cantos arredondados. */
+    box-shadow: 5px 8px 18px rgba(0, 0, 0, 0.4); /* Sombra do cartão. */
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Efeito de elevação e iluminação ao passar o mouse no cartão. */
+@media (hover: hover) {
+    .unidade:hover {
+        transform: translateY(-9px) scale(1.04); /* Sobe e amplia levemente. */
+        border-color: #00c8ff; /* Destaca a borda. */
+        box-shadow:
+            0 12px 25px rgba(0, 0, 0, 0.5),
+            0 0 20px rgba(0, 195, 255, 0.2);
+    }
+}
+
+/* Número principal dentro de cada cartão (horas, minutos e segundos). */
+.unidade > span:first-child {
+    font-size: clamp(30px, 7vw, 60px); /* Escala responsiva conforme a tela. */
+    font-weight: 800; /* Peso forte. */
+    letter-spacing: 2px; /* Espaçamento entre dígitos. */
+    color: #e9faff; /* Cor clara de alto contraste. */
+    text-shadow:
+        0 0 8px rgba(0, 195, 255, 0.35),
+        0 0 20px rgba(0, 195, 255, 0.2);
+    font-variant-numeric: tabular-nums; /* Mantém dígitos com mesma largura para não tremer. */
+}
+
+/* Rótulo inferior de cada cartão (HORAS, MINUTOS, SEGUNDOS). */
+.tempo {
+    font-size: clamp(8px, 1.5vw, 10px); /* Adapta tamanho ao espaço do cartão. */
+    font-weight: 600; /* Semi-negrito. */
+    letter-spacing: clamp(1px, 0.4vw, 3px); /* Evita estourar em telas estreitas. */
+    color: #00c8ff; /* Azul ciano. */
+}
+
+/* Seção inferior limpa com data, mensagem do dia e botão de detalhes. */
+.data-container {
+    display: flex; /* Organiza os elementos em coluna. */
+    flex-direction: column; /* Empilha verticalmente. */
+    align-items: center; /* Centraliza horizontalmente. */
+    gap: 10px; /* Espaçamento uniforme. */
+    margin-top: 28px; /* Distância dos cartões do relógio. */
+    padding-top: 22px; /* Espaço interno abaixo da borda superior. */
+    border-top: 1px solid rgba(0, 195, 255, 0.2); /* Linha divisória. */
+}
+
+/* Rótulo "DATA ATUAL". */
+.data-label {
+    color: #00c8ff; /* Azul ciano. */
+    font-size: 9px; /* Tamanho pequeno. */
+    font-weight: 700; /* Negrito. */
+    letter-spacing: 3px; /* Espaçamento entre letras. */
+}
+
+/* Texto da data formatada. */
+#data {
+    color: #dcefff; /* Branco azulado. */
+    font-size: clamp(13px, 2.4vw, 15.5px); /* Escala suave entre celular e desktop. */
+    font-weight: 600; /* Peso médio-forte. */
+    letter-spacing: 0.8px; /* Espaçamento sutil entre letras. */
+    text-align: center; /* Centraliza quando quebra linha. */
+    text-shadow: 0 0 10px rgba(0, 195, 255, 0.15); /* Brilho discreto. */
+}
+
+/* Mensagem contextual do dia. */
+.mensagem-apoio {
+    max-width: 540px; /* Mantém leitura confortável em telas largas. */
+    margin-top: 2px; /* Pequeno respiro abaixo da data. */
+    font-size: clamp(12px, 2vw, 13px); /* Legível em celular e PC. */
+    font-style: italic; /* Tom leve e editorial. */
+    color: rgba(220, 239, 255, 0.82); /* Branco azulado suave. */
+    text-align: center; /* Centraliza o texto. */
+    line-height: 1.45; /* Melhora espaçamento entre linhas. */
+}
+
+/* Botão discreto para abrir ou fechar o painel de detalhes, estação e calendário. */
+.btn-detalhes {
+    margin-top: 6px; /* Separa da mensagem do dia. */
+    padding: 7px 15px; /* Área de toque confortável em celular e mouse. */
+    border-radius: 999px; /* Formato pílula. */
+    border: 1px solid rgba(0, 195, 255, 0.25); /* Borda sutil. */
+    background: rgba(0, 195, 255, 0.07); /* Fundo transparente azulado. */
+    color: #9beeff; /* Texto azul claro. */
+    font-family: inherit; /* Usa a mesma fonte do projeto. */
+    font-size: 11px; /* Tamanho discreto. */
+    font-weight: 600; /* Peso médio. */
+    text-align: center; /* Centraliza em telas menores. */
+    cursor: pointer; /* Indica ação clicável. */
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+/* Realce ao passar o mouse ou focar no botão de detalhes. */
+.btn-detalhes:hover,
+.btn-detalhes:focus-visible {
+    background: rgba(0, 195, 255, 0.16); /* Fundo mais presente. */
+    border-color: rgba(0, 195, 255, 0.55); /* Borda mais nítida. */
+    color: #e8faff; /* Texto mais claro. */
+    outline: none; /* Mantém foco limpo sem contorno padrão. */
+}
+
+/* Painel recolhível com estação do ano, estado, dias restantes, barra, calendário e formato. */
+.painel-extras {
+    width: 100%; /* Ocupa largura disponível dentro do container. */
+    margin-top: 6px; /* Separa do botão que abriu o painel. */
+    padding: clamp(12px, 3vw, 18px); /* Espaçamento adaptável. */
+    border-radius: 12px; /* Cantos arredondados. */
+    background: rgba(7, 15, 34, 0.72); /* Fundo levemente mais escuro. */
+    border: 1px solid rgba(0, 195, 255, 0.16); /* Borda discreta. */
+    display: flex; /* Organiza itens em coluna. */
+    flex-direction: column; /* Empilha verticalmente. */
+    align-items: center; /* Centraliza horizontalmente. */
+    gap: 10px; /* Espaçamento entre os blocos internos. */
+}
+
+/* Garante que o atributo hidden oculte o painel mesmo usando display: flex. */
+.painel-extras[hidden] {
+    display: none;
+}
+
+/* Destaque discreto para a estação do ano atual. */
+.estacao-ano {
+    font-size: 12px; /* Tamanho compacto e legível. */
+    font-weight: 700; /* Negrito moderado. */
+    color: #e8faff; /* Branco azulado. */
+    letter-spacing: 0.5px; /* Espaçamento sutil. */
+    text-align: center; /* Centraliza em telas menores. */
+}
+
+/* Referência discreta apenas ao estado (sem cidade). */
+.local-estado {
+    font-size: 11px; /* Tamanho compacto. */
+    color: rgba(220, 239, 255, 0.72); /* Branco azulado suave. */
+    letter-spacing: 0.5px; /* Espaçamento sutil. */
+    text-align: center; /* Centraliza em telas menores. */
+}
+
+/* Texto de dias restantes e percentual inteiro concluído do ano. */
+.meta-ano {
+    font-size: 12px; /* Tamanho discreto e claro. */
+    font-weight: 600; /* Peso médio-forte. */
+    color: #00d9ff; /* Azul ciano. */
+    letter-spacing: 0.6px; /* Espaçamento sutil. */
+    text-align: center; /* Centraliza em telas menores. */
+}
+
+/* Trilho externo da barra de progresso do ano. */
+.progresso-ano {
+    width: min(100%, 340px); /* Largura contida e harmônica. */
+    height: 5px; /* Espessura fina. */
+    border-radius: 999px; /* Bordas arredondadas. */
+    background: rgba(0, 195, 255, 0.14); /* Fundo sutil. */
+    overflow: hidden; /* Mantém preenchimento dentro do trilho. */
+}
+
+/* Preenchimento da barra de progresso do ano. */
+.barra-progresso {
+    width: 0%; /* Atualizado via JavaScript. */
+    height: 100%; /* Preenche a altura total. */
+    border-radius: 999px; /* Pontas arredondadas. */
+    background: linear-gradient(90deg, #00c8ff, #00e69a); /* Degradê ciano-verde. */
+    transition: width 0.5s ease; /* Suaviza mudanças de largura. */
+}
+
+/* Caixa do mini calendário mensal dentro do painel de detalhes. */
+.calendario-box {
+    width: min(100%, 290px); /* Tamanho compacto e responsivo. */
+    margin-top: 4px; /* Pequeno respiro acima do calendário. */
+    padding: 10px 12px; /* Espaçamento interno. */
+    border-radius: 10px; /* Cantos arredondados. */
+    background: rgba(5, 11, 26, 0.78); /* Fundo escuro discreto. */
+    border: 1px solid rgba(0, 195, 255, 0.15); /* Borda fina. */
+}
+
+/* Título com o nome do mês e ano no calendário. */
+.calendario-titulo {
+    font-size: 11px; /* Tamanho compacto. */
+    font-weight: 700; /* Negrito. */
+    color: #9beeff; /* Azul claro. */
+    text-align: center; /* Centraliza o mês. */
+    margin-bottom: 8px; /* Espaço até os dias da semana. */
+    text-transform: capitalize; /* Deixa a inicial do mês em maiúscula. */
+}
+
+/* Linha com iniciais dos dias da semana (D S T Q Q S S). */
+.calendario-semana {
+    display: grid; /* 7 colunas para os 7 dias da semana. */
+    grid-template-columns: repeat(7, 1fr); /* Largura igual para cada dia. */
+    gap: 4px; /* Espaço entre colunas. */
+    margin-bottom: 6px; /* Separa dos números dos dias. */
+    font-size: 9px; /* Tamanho discreto. */
+    font-weight: 700; /* Negrito. */
+    color: rgba(0, 217, 255, 0.7); /* Ciano suave. */
+    text-align: center; /* Centraliza cada letra. */
+}
+
+/* Grade de dias do mês gerada via JavaScript. */
+.calendario-grade {
+    display: grid; /* Grade de 7 colunas. */
+    grid-template-columns: repeat(7, 1fr); /* 7 colunas iguais. */
+    gap: 4px; /* Espaçamento entre os dias. */
+}
+
+/* Cada célula de dia no calendário. */
+.dia-cal {
+    height: 26px; /* Altura confortável para toque e leitura. */
+    display: flex; /* Centraliza o número do dia. */
+    align-items: center; /* Centraliza verticalmente. */
+    justify-content: center; /* Centraliza horizontalmente. */
+    border-radius: 6px; /* Cantos arredondados. */
+    font-size: 11px; /* Tamanho legível. */
+    color: rgba(220, 239, 255, 0.82); /* Cor padrão do dia. */
+}
+
+/* Destaque visual para o dia atual no calendário. */
+.dia-cal.hoje {
+    background: rgba(0, 200, 255, 0.24); /* Fundo azulado de destaque. */
+    border: 1px solid #00d9ff; /* Borda ciano clara. */
+    color: #ffffff; /* Texto branco forte. */
+    font-weight: 800; /* Negrito forte. */
+}
+
+/* Botão interno para alternar entre formato 24h e 12h. */
+.btn-formato {
+    margin-top: 2px; /* Pequeno respiro acima do botão. */
+    padding: 6px 14px; /* Tamanho confortável. */
+    border-radius: 8px; /* Cantos levemente arredondados. */
+    border: 1px solid rgba(0, 195, 255, 0.25); /* Borda fina. */
+    background: transparent; /* Fundo transparente. */
+    color: #dcefff; /* Branco azulado. */
+    font-family: inherit; /* Mesma fonte do projeto. */
+    font-size: 11px; /* Tamanho pequeno. */
+    text-align: center; /* Centraliza em telas menores. */
+    cursor: pointer; /* Indica clique. */
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-formato:hover {
+    background: rgba(0, 195, 255, 0.12); /* Leve destaque ao passar o mouse. */
+    border-color: rgba(0, 195, 255, 0.5); /* Borda mais clara. */
+}
+
+/* Assinatura discreta fixada na base da tela. */
+.assinatura {
+    position: fixed; /* Fixa na parte inferior da janela. */
+    bottom: 12px; /* Distância sutil da borda inferior. */
+    left: 50%; /* Posiciona no centro horizontal. */
+    transform: translateX(-50%); /* Centraliza exatamente. */
+    max-width: calc(100% - 24px); /* Impede estourar as laterais em celular. */
+    font-size: clamp(9.5px, 2vw, 11px); /* Escala suavemente em telas pequenas. */
+    font-weight: 400; /* Peso leve. */
+    letter-spacing: clamp(1px, 0.4vw, 2px); /* Espaçamento elegante sem estourar. */
+    color: rgba(233, 250, 255, 0.28); /* Transparência discreta. */
+    pointer-events: none; /* Evita bloqueio de cliques ou seleção. */
+    user-select: none; /* Impede seleção acidental. */
+    white-space: nowrap; /* Mantém em uma única linha. */
+    overflow: hidden; /* Proteção extra contra overflow horizontal. */
+    text-overflow: ellipsis; /* Evita corte abrupto caso seja muito estreito. */
+}
+
+/* Ajustes para telas de celular muito estreitas (até 380px). */
+@media (max-width: 380px) {
+    .cabecalho {
+        flex-direction: column; /* Empilha cabeçalho em coluna única. */
+        align-items: flex-start; /* Alinha à esquerda. */
+    }
+
+    .relogio {
+        grid-template-columns: 1fr; /* 1 coluna para manter os dígitos grandes e legíveis. */
+    }
+
+    .unidade {
+        min-height: 88px; /* Altura compacta em coluna única. */
+    }
+}
+
+/* Respeita a preferência do sistema por movimento reduzido. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
